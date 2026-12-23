@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RentReceipt. Rent paid, both sides can prove it</title>
+<meta name="description" content="A tenant and landlord payment proof timeline sealed with a SHA-256 hash chain. Prototype for Amplify Your Ideas, Commercial Potential.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='3' width='20' height='26' rx='3' fill='%230e7c66'/%3E%3Cpath d='M11 11h10M11 16h10M11 21h6' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="RentReceipt home">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21z"/><path d="M9 8h6M9 12h6"/><path d="m9.5 16 1.8 1.8L15 14"/></svg>
+    </span>
+    <span>Rent<em>Receipt</em></span>
+  </a>
+  <span class="head-pill">Prototype. Sample data inside</span>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<nav class="menu" id="menu" aria-hidden="true">
+  <a href="#timeline">Timeline <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></a>
+  <a href="#add">Add payment <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></a>
+  <a href="#verify">Verify <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></a>
+  <a href="#business">Business <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></a>
+  <a href="#proof">Proof <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></a>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy reveal">
+      <p class="eyebrow"><span class="dot"></span> Tenant and landlord payment proof</p>
+      <h1>Rent paid.<br>Both sides can <mark>prove it.</mark></h1>
+      <p class="lede">Every claim, confirmation and dispute becomes one sealed event on a shared timeline. Change an old amount later and the chain breaks at that exact line, in front of everyone.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#timeline">See the timeline
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#verify">Verify the chain</a>
+      </div>
+      <div class="stat-row">
+        <div class="stat tilt-a"><strong id="statConfirmed">-</strong><span>confirmed so far</span></div>
+        <div class="stat tilt-b"><strong id="statMonths">-</strong><span>months confirmed</span></div>
+        <div class="stat tilt-c"><strong id="statAwaiting">-</strong><span>awaiting landlord</span></div>
+      </div>
+    </div>
+
+    <div class="receipt-stage reveal" aria-label="Sample receipt preview">
+      <div class="receipt-card" id="receiptCard">
+        <div class="receipt-head">
+          <span class="logo small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21z"/><path d="M9 8h6M9 12h6"/></svg></span>
+          <div><strong>RENT RECEIPT</strong><small>Flat 4B, Yaba, Lagos. Sample</small></div>
+          <span class="seal">SEALED</span>
+        </div>
+        <dl class="receipt-lines">
+          <div><dt>Period</dt><dd>November 2026</dd></div>
+          <div><dt>Paid in two parts</dt><dd>NGN 120,000 + 60,000</dd></div>
+          <div><dt>Dispute</dt><dd>Raised, then resolved on record</dd></div>
+          <div><dt>Status</dt><dd class="ok">Confirmed by landlord</dd></div>
+          <div><dt>Receipt code</dt><dd class="mono" id="heroCode">RR-....</dd></div>
+          <div><dt>Chain head</dt><dd class="mono" id="heroHash">...</dd></div>
+        </dl>
+        <div class="barcode" aria-hidden="true"></div>
+        <p class="receipt-foot">Edit any line and verification fails at that line.</p>
+      </div>
+      <span class="float-chip chip-a">Hash chained</span>
+      <span class="float-chip chip-b">No silent edits</span>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track">
+    <span>Claim</span><span>Confirm</span><span>Dispute on record</span><span>Resolve</span><span>Verify</span><span>Export</span>
+    <span>Claim</span><span>Confirm</span><span>Dispute on record</span><span>Resolve</span><span>Verify</span><span>Export</span>
+  </div></div>
+
+  <section class="section" id="timeline">
+    <div class="section-head reveal">
+      <p class="eyebrow">One shared timeline</p>
+      <h2>What happened, in order, sealed as it happened</h2>
+      <p id="leaseLine" class="muted"></p>
+    </div>
+    <div class="summary-grid reveal" id="summaryGrid"></div>
+    <ol class="timeline" id="timelineList"></ol>
+    <p class="muted small">Buttons act as the landlord for this demo. In the real product each side signs in as themselves, and the actor is recorded on every event.</p>
+  </section>
+
+  <section class="section split" id="add">
+    <div class="reveal">
+      <p class="eyebrow">Tenant side</p>
+      <h2>Claim a payment in under a minute</h2>
+      <p class="muted">The claim enters the chain at once with its own receipt code. It only counts as confirmed money when the landlord confirms it, so neither side has to trust a screenshot.</p>
+      <ul class="check-list">
+        <li>Part payments are first class, because rent often lands in parts</li>
+        <li>Disputes stay visible until they are resolved on record</li>
+        <li>Arrears count confirmed money only, never claims</li>
+      </ul>
+    </div>
+    <form class="panel reveal" id="payForm">
+      <label>Amount (NGN)<input name="amount" type="number" min="1" step="1" value="180000" required></label>
+      <div class="two">
+        <label>Rent period<input name="period" type="month" value="2027-01" required></label>
+        <label>Date paid<input name="at" type="date" value="2027-01-02" required></label>
+      </div>
+      <div class="two">
+        <label>Method
+          <select name="method"><option>bank transfer</option><option>cash</option><option>card</option><option>mobile money</option></select>
+        </label>
+        <label>Transfer reference<input name="ref" type="text" placeholder="TRF-0000"></label>
+      </div>
+      <label>Note<input name="note" type="text" placeholder="January rent"></label>
+      <button class="btn primary wide" type="submit">Add claim to the chain</button>
+      <p class="form-msg" id="payMsg" role="status"></p>
+    </form>
+  </section>
+
+  <section class="section" id="verify">
+    <div class="section-head reveal">
+      <p class="eyebrow">Trust, checked</p>
+      <h2>Verify it yourself. Then try to cheat it.</h2>
+      <p class="muted">Verification recomputes every SHA-256 hash from the event contents and checks each link to the previous event. The tamper button edits a copy of the first payment from NGN 180,000 to NGN 80,000 and leaves the hashes stale, exactly like a quiet edit in a spreadsheet would.</p>
+    </div>
+    <div class="verify-actions reveal">
+      <button class="btn primary" id="verifyBtn">Verify the chain</button>
+      <button class="btn danger" id="tamperBtn">Tamper demo: edit an old amount</button>
+      <button class="btn ghost" id="restoreBtn" hidden>Restore the honest copy</button>
+      <button class="btn ghost" id="exportBtn">Export JSON</button>
+    </div>
+    <div class="verify-result reveal" id="verifyResult" role="status">Not verified yet in this session. Press the button.</div>
+    <div class="panel reveal">
+      <label for="importText">Paste an exported ledger to check it independently</label>
+      <textarea id="importText" rows="5" placeholder="Paste RentReceipt JSON here"></textarea>
+      <div class="cta-row">
+        <button class="btn primary" id="importBtn">Verify pasted ledger</button>
+        <button class="btn ghost" id="fillExportBtn">Fill with current export</button>
+      </div>
+      <p class="form-msg" id="importMsg" role="status"></p>
+    </div>
+  </section>
+
+  <section class="section" id="business">
+    <div class="section-head reveal">
+      <p class="eyebrow">Commercial potential</p>
+      <h2>Landlords pay per unit. Tenants stay free.</h2>
+      <p class="muted">Proposed pricing for the prototype pitch, not live billing. A landlord with 20 units pays less than one month of one dispute, and every tenant on the timeline is a free user who can invite the next landlord.</p>
+    </div>
+    <div class="price-grid reveal">
+      <article class="price"><h3>Tenant</h3><p class="amount">Free</p><ul><li>Claim and track payments</li><li>Receipt code for every event</li><li>Export your full history</li></ul></article>
+      <article class="price featured"><span class="tag">Core plan</span><h3>Landlord</h3><p class="amount">NGN 500 <small>per unit / month</small></p><ul><li>Confirm, dispute and resolve</li><li>Arrears view across units</li><li>Year end rent summary</li></ul></article>
+      <article class="price"><h3>Agency</h3><p class="amount">NGN 350 <small>per unit / month</small></p><ul><li>Many landlords, one desk</li><li>Staff roles and audit export</li><li>Priority support</li></ul></article>
+    </div>
+    <div class="panel calc reveal">
+      <h3>Revenue sketch. Move the sliders.</h3>
+      <label>Units on the platform <output id="unitsOut">2,000</output>
+        <input id="units" type="range" min="100" max="50000" step="100" value="2000"></label>
+      <label>Average fee per unit per month (NGN) <output id="feeOut">450</output>
+        <input id="fee" type="range" min="100" max="1000" step="10" value="450"></label>
+      <p class="calc-result" id="calcResult"></p>
+      <p class="muted small">Simple multiplication, shown so judges can check it. No market size is claimed here.</p>
+    </div>
+  </section>
+
+  <section class="section" id="proof">
+    <div class="section-head reveal">
+      <p class="eyebrow">Proof of functionality</p>
+      <h2>What is real, what is sample, what is not built yet</h2>
+    </div>
+    <div class="proof-grid reveal">
+      <article class="proof-card real">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Implemented and tested</h3>
+        <ul>
+          <li>SHA-256 hash chain over lease, claim, confirm, dispute and resolve events</li>
+          <li>Verification that names the exact broken event</li>
+          <li>Derived balances: confirmed, claimed, disputed, arrears</li>
+          <li>Export and independent import verification</li>
+          <li>10 automated tests, including the published SHA-256 test vector</li>
+        </ul>
+      </article>
+      <article class="proof-card sample">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="3.2"/></svg> Sample data</h3>
+        <ul>
+          <li>Flat 4B in Yaba, the tenant and the landlord are fictional</li>
+          <li>September to December 2026 payments, including a part payment dispute</li>
+          <li>Pricing and the revenue sketch are proposals, not sales</li>
+        </ul>
+      </article>
+      <article class="proof-card notyet">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Not yet</h3>
+        <ul>
+          <li>AWS Amplify deployment and the Builder Center article the event requires</li>
+          <li>Accounts and sign in for tenant and landlord</li>
+          <li>Bank transfer feed, notifications and billing</li>
+          <li>The AWS account route has not been checked. No deployment is claimed.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>RentReceipt</strong> prototype for Amplify Your Ideas, Commercial Potential category. Deadline 15 January 2027. Built locally, not deployed, not submitted.</p>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

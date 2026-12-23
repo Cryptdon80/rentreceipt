@@ -1,0 +1,11 @@
+{
+  "name": "rentreceipt",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tenant and landlord payment proof timeline sealed with a SHA-256 hash chain. Prototype for Amplify Your Ideas, Commercial Potential.",
+  "scripts": {
+    "start": "python3 -m http.server 4174",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
